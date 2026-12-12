@@ -1,0 +1,12 @@
+# 渲染中间产物
+*_parts/
+*_list.txt
+/tools/stills/
+out.mp4
+# 字体文件（有授权限制，不随仓库分发）
+*.ttf
+*.ttc
+*.otf
+node_modules/
+.DS_Store
+Thumbs.db
