@@ -1,6 +1,6 @@
 ---
 name: arc-montage-film
-description: 制作“一道弧线贯穿全片、卡点快切”的 AI 短片（城市宣传片、品牌片、文旅片），风格致敬 Claude Opus 5.5 宣传片 “There's more to discover”。覆盖整条流程：用 ffmpeg 拆解参考片节奏，定基准弧线规范，按镜头写 Google Flow 等文生图提示词，逐张审图（量弧顶位置和下沉幅度、核对地域辨识度），用 Node.js/FFmpeg 脚本拟合弧线、放大对齐、做拉远或下摇揭示，按节拍排时间轴并批量粗剪。只要用户想做同一构图线条贯穿多个镜头的 match-cut 蒙太奇、要给某个城市或主题做“弧线宣传片”、在审 Flow/Midjourney 静帧的弧线是否对齐、要算放大倍数、或者提到南昌弧线片、arc montage、match cut、“同一条弧线”，都应使用这个 skill，即使用户没有说出 skill 的名字。
+description: 制作“一道弧线贯穿全片、卡点快切”的 AI 短片（城市宣传片、品牌片、文旅片），风格致敬 Claude Opus 5.5 宣传片 “There's more to discover”。覆盖整条流程：用 ffmpeg 拆解参考片节奏，定基准弧线规范，按镜头写文生图提示词（Google Flow、Midjourney、即梦、ChatGPT、本地 Stable Diffusion/Flux 等任意工具），逐张审图（量弧顶位置和下沉幅度、核对地域辨识度），用 Node.js/FFmpeg 脚本拟合弧线、放大对齐、做拉远或下摇揭示，把停留较久的镜头做成锁机位的图生视频并检查弧线漂移，按节拍排时间轴并批量粗剪。只要用户想做同一构图线条贯穿多个镜头的 match-cut 蒙太奇、要给某个城市或主题做“弧线宣传片”、在审 AI 生成的静帧弧线是否对齐、想把静帧做成图生视频又不想让弧线跑位、要算放大倍数、或者提到南昌弧线片、arc montage、match cut、“同一条弧线”，都应使用这个 skill，即使用户没有说出 skill 的名字。
 ---
 
 # 弧线蒙太奇短片（arc-montage-film）
@@ -63,10 +63,11 @@ node scripts/build_prompts.js shots.json prompts.md
 - ARC 里故意写“两端只下沉约 5%”。模型画弧线**总是比要求的更弯**，写 5% 通常出 12%～20%。用户看到 5% 和 12%～15% 对不上来问时，要解释这个设计。
 - 主体本身是圆的（月亮、太阳、摩天轮、团扇），或者模板和主体互相干扰时，设 `"noTemplate": true`。
 - 地标、文物、建筑要用**裁剪过的实拍照片**做主体参考，只留要拍的那部分，否则模型会照搬参考图的构图。
+- **先问用户用什么生图工具**，再按 prompting.md 里“不同生图工具怎么用”那张表，找到 16:9、参考图、局部编辑和扩图的对应操作。换了工具以后，模型把弧线画弯的程度会不同，先试抽几张、量一下下沉，再决定 ARC 里的百分比要不要调。
 
 ### 5. 审图
 
-用户每发来一组 Flow 出图，按 [references/review.md](references/review.md) 的格式逐张评：弧顶位置、两端下沉、弧线是否清楚、辨识度、有没有模板“漏”进画面、有没有结构错误。然后：
+用户每发来一组出图，按 [references/review.md](references/review.md) 的格式逐张评：弧顶位置、两端下沉、弧线是否清楚、辨识度、有没有模板“漏”进画面、有没有结构错误。然后：
 
 - 选出一张，说明要做什么后期处理（放大几倍、补背景、下摇或拉远揭示、局部编辑去掉某个东西）；
 - 或者给出改好的提示词，让用户再抽一轮；
@@ -94,7 +95,17 @@ node scripts/sheet.js <对齐帧目录> 总览.png <字体文件>
 
 完整的决策树（放大、补背景、下摇、拉远）和拉远合成的细节，见 [references/arc-spec.md](references/arc-spec.md) 和 [references/editing.md](references/editing.md)。
 
-### 7. 卡点粗剪
+### 7. 加入视频素材
+
+给停留 0.6 秒以上、主体本身有动作的镜头（水、云、鸟、蒸汽、布料、转动的东西），用**对齐好的静帧做首帧**生成图生视频。快切段用静帧就够了。提示词的核心是“机位锁死、只有微动、弧线不动”。生成后检查弧线有没有漂：
+
+```bash
+node scripts/video_drift.js clip.mp4 0.25
+```
+
+在时间轴里只截取弧线稳定的那一段；整段都漂的话就退回静帧。提示词模板、各家工具的叫法、分辨率和水印的处理，见 [references/video.md](references/video.md)。
+
+### 8. 卡点粗剪
 
 按配乐实测的音头排时间轴，写成 `timeline.json`，再运行 `node scripts/rough_cut.js timeline.json out.mp4`：每个镜头单独渲染（静帧循环成视频，图生视频按需变速），加字幕和 AI 标识，拼接后合入配乐。节奏设计、字幕、AI 标识的做法见 [references/editing.md](references/editing.md)。
 
@@ -123,6 +134,7 @@ node scripts/sheet.js <对齐帧目录> 总览.png <字体文件>
 | `sheet.js` | 叠基准线的质检联系表（要给它一个字体文件路径） |
 | `detect.js` | 测量亮色圆形主体（月亮、太阳）的圆心和半径 |
 | `pullback.js` | 拉远揭示：高清特写合成进全景，带遮挡处理，从弧线拉远到全景（参数用环境变量 `CFG` 传 JSON） |
+| `video_drift.js` | 图生视频的弧线漂移检查：逐段粗测弧顶，并给出弧线稳定的时段 |
 | `rough_cut.js` | 按时间轴 JSON 卡点粗剪：静帧和视频逐段渲染，加弧顶上方的双语字幕、AI 角标、片尾落版，合入配乐 |
 
 `recompose.js`、`sheet.js` 和 `arcmeasure.js` 写死了方案 B（48% / 13%）。基准改了的话，要同步修改这几个脚本里的常数。

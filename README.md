@@ -86,8 +86,9 @@ media/
 
 - **安装**：下载 [`skill/arc-montage-film.skill`](skill/arc-montage-film.skill)，在 Claude 里管理 skill 的地方上传；或者把 [`skill/arc-montage-film/`](skill/arc-montage-film/) 文件夹复制到 `~/.claude/skills/`。
 - **内容**：
-  - 拆解参考片、定基准弧线、写提示词、审图、代码对齐和揭示、卡点粗剪的完整工作流；
-  - 13 个脚本，包括通用的时间轴粗剪脚本 `rough_cut.js`；
+  - 拆解参考片、定基准弧线、写提示词、审图、代码对齐和揭示、加入图生视频、卡点粗剪的完整工作流；
+  - 不限定生图工具：Google Flow、Midjourney、ChatGPT、即梦、可灵、本地 Stable Diffusion/Flux 都有对应的用法；
+  - 14 个脚本，包括时间轴粗剪 `rough_cut.js` 和图生视频的弧线漂移检查 `video_drift.js`；
   - 提示词写法和失败模式速查；
   - 南昌案例。
 

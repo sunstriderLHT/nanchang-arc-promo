@@ -41,7 +41,7 @@
 |---|---|
 | 策划、质检、时间轴 | Gemini（Antigravity） |
 | 提示词、审图、弧线对齐、揭示合成、卡点粗剪 | Claude Code + Node.js / FFmpeg |
-| 文生图 | Google Flow |
+| 文生图 | Google Flow（这套提示词就是在它上面调出来的） |
 | 图生视频 | HappyWan |
 | 配乐 | Suno |
 | 精修导出 | 剪映专业版 |
