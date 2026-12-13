@@ -10,3 +10,5 @@ out.mp4
 node_modules/
 .DS_Store
 Thumbs.db
+# skill 自测工作区
+skill/*-workspace/

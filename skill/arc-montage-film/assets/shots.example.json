@@ -1,0 +1,37 @@
+{
+  "title": "南昌 · 弧线宣传片 · Flow 静帧提示词（示例）",
+  "notes": [
+    "比例选 16:9；构图参考图用 assets/composition_template_clean.png",
+    "地标、文物、美食再加一张裁剪过的实拍照片做主体参考"
+  ],
+  "arc": "Composition: one long, gentle curve that crosses the whole frame and extends beyond both the left and right edges. The curve is extremely subtle, almost straight, dipping by only about 5% of the frame height at the edges. Its highest point sits at the horizontal center, right at the vertical middle of the frame. The curved edge is natural and organic, with slight irregularities and varying thickness, not a perfect geometric ring or a computer-graphic line. The curve reads clearly, with good contrast along its edge; the areas above and below it keep their natural brightness. Nothing else competes with it. Use the layout reference only for the position and shape of the curve; do not copy its flat colors or make it look like a planet.",
+  "style": "Cinematic still photograph, 16:9, natural lighting that suits the subject and the time of day, true-to-life colors, soft film grain, calm and minimalist composition, photorealistic, high detail. No text, no letters, no watermark, no logo.",
+  "shots": [
+    {
+      "section": "一、山水（示例）"
+    },
+    {
+      "id": "02",
+      "title": "南矶湿地 草洲岸线",
+      "subject": "Low-altitude aerial view, about 100 meters above the Nanji wetland on the southern edge of Poyang Lake, Nanchang, in the dry season at golden hour. The edge of a vast grassy lake plain meets the open water in one long, gentle curved shoreline of pale sand. Beyond the shoreline: open lake water reflecting the warm sky, with the faint far shore and low hills along the horizon, and the sun's reflection on the water right above the highest point of the curve. On the near side: green grassland with winding shallow channels, patches of reeds and a few grazing water buffalo, a small wooden fishing boat moored by the shore for scale. The land continues out of the bottom and both sides of the frame; it is not an island and not a planet, with no visible curvature of the earth.",
+      "status": "示例：已定稿"
+    },
+    {
+      "section": "四、现代（示例）"
+    },
+    {
+      "id": "24",
+      "title": "南昌之星 摩天轮顶部",
+      "subject": "Telephoto view from far away of the very top of the Star of Nanchang giant ferris wheel beside the Gan River in early-evening golden light, exactly matching the wheel in the subject reference. Only the upper part of the wheel is in frame: its white lattice steel rim, with a row of small colorful capsule cabins in red, blue, yellow and orange mounted along the outside of the rim, forms one gentle curve that runs out of both sides of the frame, with its highest point at the horizontal center, right at the vertical middle of the frame. The wheel is an open, see-through structure: below the rim, thin white radial spokes and cables converge downward, and the same sky is clearly visible between them and fills the inside of the wheel, matching the sky above the rim in color and brightness. There is no solid surface, panel, shadow or dome inside the wheel. The white steel catches warm light from the low sun. The sky is soft blue with scattered white clouds glowing pale gold and peach toward the horizon. No text.",
+      "reference": "南昌之星实拍照片",
+      "post": "弧顶约 47%、下沉约 16%，基本不用处理"
+    },
+    {
+      "id": "27",
+      "title": "南昌东站 外景 白色拱顶",
+      "subject": "Telephoto front view of the main entrance of Nanchang East Railway Station, matching the architecture of the subject reference: the huge smooth white curved roof shell of the central arch, its upper edge forming one broad, gently rounded arch against a clean deep-blue sky. The central arch is so large that it fills the entire width of the frame: its two sides sweep down and continue beyond the left and right edges, and the smaller side wings are out of frame. Below the white shell, the tall glass facade with fine vertical mullions reflects the warm low sun. Late-afternoon golden light grazes the white shell, giving it soft warm highlights and subtle shading along its curve; the sky above is clear, saturated and smooth, with no clouds. Clean, monumental, symmetrical architectural photograph. No signs, no text, no letters on the facade.",
+      "reference": "南昌东站外景照片，只保留中间大拱",
+      "post": "放大约 1.15 倍，把弧顶上移到 48%"
+    }
+  ]
+}
